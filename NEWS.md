@@ -1,3 +1,6 @@
+## gDRtestData 1.13.4 - 2026-12-01
+* remove the unused Dockerfile, which wrote a GitHub token into an image layer
+
 ## gDRtestData 1.13.3 - 2026-11-25
 * update seven reference datasets for the `fit_id` and `fit_message` columns of the fits in gDRutils 1.13.4
 * update `combo_triple` too: it also changes for a reason unrelated to `fit_id` (an older file)
