@@ -51,6 +51,9 @@ add_concentration <- function(df_layout, concentrations = 10 ^ (seq(-3, 1, 0.5))
 #' @param df_layout data.table that should contains the cell line,
 #' drug, concentration, and replicate columns along with the annotations that needs to be propagated
 #' @param noise_level numeric scalar with the level of noise added to the data
+#' @param params list with the drug parameters from \code{generate_drug_params()};
+#'   if \code{NULL}, new parameters are drawn. Pass the same list to every call that builds
+#'   a part of one screen, so that a drug has the same response in all of them.
 #' @keywords generate_results
 #'
 #'
@@ -65,13 +68,15 @@ add_concentration <- function(df_layout, concentrations = 10 ^ (seq(-3, 1, 0.5))
 #' @return data.table with response data
 #' @export
 #'
-generate_response_data <- function(df_layout, noise_level = 0.1) {
+generate_response_data <- function(df_layout, noise_level = 0.1, params = NULL) {
 
-  drugs <- create_synthetic_drugs()
-  cell_lines <- create_synthetic_cell_lines()
-  hill_coef <- generate_hill_coef(drugs, cell_lines)
-  ec50 <- generate_ec50(drugs, cell_lines)
-  e_inf <- generate_e_inf(drugs, cell_lines)
+  if (is.null(params)) {
+    params <- generate_drug_params(create_synthetic_drugs(), create_synthetic_cell_lines())
+  }
+  checkmate::assert_names(names(params), must.include = c("hill_coef", "ec50", "e_inf"))
+  hill_coef <- params$hill_coef
+  ec50 <- params$ec50
+  e_inf <- params$e_inf
 
   df_layout$ReadoutValue <- round(100 * pmax(
     getReadoutCoef(df_layout, e_inf, ec50, hill_coef) +
@@ -102,7 +107,7 @@ getReadoutCoef <- function(df, e_inf, ec50, hill_coef, suffix = "") {
     e_inf_val <- e_inf[gnum, clid]
     ec50_val <- ec50[gnum, clid]
     hill_val <- hill_coef[gnum, clid]
-    concentration <- as.numeric(x["Concentration"])
+    concentration <- as.numeric(x[paste0("Concentration", suffix)])
 
     e_inf_val + (1 - e_inf_val) * (ec50_val ^ hill_val / (concentration ^ hill_val + ec50_val ^ hill_val))
   })

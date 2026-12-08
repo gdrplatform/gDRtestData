@@ -141,3 +141,28 @@ generate_e_inf <- function(drugs, cell_lines) {
 
   e_inf
 }
+
+
+#' Generate the drug parameters
+#'
+#' Draw the Hill coefficient, EC50 and E inf of every drug in every cell line at once,
+#' so that they can be shared by all the parts of one synthetic screen.
+#'
+#' @param drugs data.table with drugs
+#' @param cell_lines data.table with cell lines
+#' @keywords generate_results
+#'
+#' @return list with the matrices \code{hill_coef}, \code{ec50} and \code{e_inf}
+#'   (drugs in rows, cell lines in columns)
+#' @examples
+#' params <- generate_drug_params(create_synthetic_drugs(), create_synthetic_cell_lines())
+#' names(params)
+#'
+#' @export
+generate_drug_params <- function(drugs, cell_lines) {
+  list(
+    hill_coef = generate_hill_coef(drugs, cell_lines),
+    ec50 = generate_ec50(drugs, cell_lines),
+    e_inf = generate_e_inf(drugs, cell_lines)
+  )
+}

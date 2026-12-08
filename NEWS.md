@@ -1,3 +1,8 @@
+## gDRtestData 1.13.5 - 2026-12-08
+* fix `generate_response_data()` to compute the effect of drug 2 and drug 3 at their own concentration
+* add `generate_drug_params()` and the `params` argument of `generate_response_data()` to share drug parameters
+* update the eight combination reference datasets, in which drug 2 had no effect of its own
+
 ## gDRtestData 1.13.4 - 2026-12-01
 * remove the unused Dockerfile, which wrote a GitHub token into an image layer
 

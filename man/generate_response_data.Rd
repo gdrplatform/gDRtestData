@@ -4,13 +4,17 @@
 \alias{generate_response_data}
 \title{Generate response data}
 \usage{
-generate_response_data(df_layout, noise_level = 0.1)
+generate_response_data(df_layout, noise_level = 0.1, params = NULL)
 }
 \arguments{
 \item{df_layout}{data.table that should contains the cell line,
 drug, concentration, and replicate columns along with the annotations that needs to be propagated}
 
 \item{noise_level}{numeric scalar with the level of noise added to the data}
+
+\item{params}{list with the drug parameters from \code{generate_drug_params()};
+if \code{NULL}, new parameters are drawn. Pass the same list to every call that builds
+a part of one screen, so that a drug has the same response in all of them.}
 }
 \value{
 data.table with response data
