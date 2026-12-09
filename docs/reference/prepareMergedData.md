@@ -45,15 +45,15 @@ prepareMergedData(create_synthetic_cell_lines(), create_synthetic_drugs())
 #> 712800: plate_3 CL00099  cellline_OO tissue_z                    78  G00240
 #>         DrugName drug_moa Concentration ReadoutValue BackgroundValue Duration
 #>           <char>   <char>         <num>        <num>           <num>    <num>
-#>      1:  vehicle  vehicle             0        100.7               0       72
-#>      2:  vehicle  vehicle             0        103.6               0       72
-#>      3:  vehicle  vehicle             0        104.6               0       72
-#>      4:  vehicle  vehicle             0         98.7               0       72
-#>      5:  vehicle  vehicle             0        102.4               0       72
+#>      1:  vehicle  vehicle             0         97.3               0       72
+#>      2:  vehicle  vehicle             0        103.1               0       72
+#>      3:  vehicle  vehicle             0         99.6               0       72
+#>      4:  vehicle  vehicle             0         95.6               0       72
+#>      5:  vehicle  vehicle             0        100.6               0       72
 #>     ---                                                                      
-#> 712796: drug_240    moa_X            10         20.6               0       72
-#> 712797: drug_240    moa_X            10          8.3               0       72
-#> 712798: drug_240    moa_X            10         48.8               0       72
-#> 712799: drug_240    moa_X            10         49.6               0       72
-#> 712800: drug_240    moa_X            10         42.0               0       72
+#> 712796: drug_240    moa_X            10         50.0               0       72
+#> 712797: drug_240    moa_X            10         45.2               0       72
+#> 712798: drug_240    moa_X            10         63.8               0       72
+#> 712799: drug_240    moa_X            10         38.1               0       72
+#> 712800: drug_240    moa_X            10         52.5               0       72
 ```

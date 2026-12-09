@@ -5,7 +5,7 @@ Generate response data
 ## Usage
 
 ``` r
-generate_response_data(df_layout, noise_level = 0.1)
+generate_response_data(df_layout, noise_level = 0.1, params = NULL)
 ```
 
 ## Arguments
@@ -19,6 +19,14 @@ generate_response_data(df_layout, noise_level = 0.1)
 - noise_level:
 
   numeric scalar with the level of noise added to the data
+
+- params:
+
+  list with the drug parameters from
+  [`generate_drug_params()`](https://gdrplatform.github.io/gDRtestData/reference/generate_drug_params.md);
+  if `NULL`, new parameters are drawn. Pass the same list to every call
+  that builds a part of one screen, so that a drug has the same response
+  in all of them.
 
 ## Value
 
@@ -46,16 +54,16 @@ generate_response_data(df_layout)
 #> 264: plate_3 CL00011  cellline_BA tissue_x                    26  G00004
 #>      DrugName drug_moa Concentration ReadoutValue BackgroundValue Duration
 #>        <char>   <char>         <num>        <num>           <num>    <num>
-#>   1:  vehicle  vehicle             0        101.2               0       72
-#>   2:  vehicle  vehicle             0         96.2               0       72
-#>   3:  vehicle  vehicle             0         99.6               0       72
-#>   4:  vehicle  vehicle             0         97.6               0       72
-#>   5:  vehicle  vehicle             0        101.6               0       72
+#>   1:  vehicle  vehicle             0        102.6               0       72
+#>   2:  vehicle  vehicle             0         96.9               0       72
+#>   3:  vehicle  vehicle             0         99.9               0       72
+#>   4:  vehicle  vehicle             0         97.1               0       72
+#>   5:  vehicle  vehicle             0         99.8               0       72
 #>  ---                                                                      
-#> 260: drug_002    moa_A            10         75.9               0       72
-#> 261: drug_003    moa_A            10         81.3               0       72
-#> 262: drug_003    moa_A            10         73.7               0       72
-#> 263: drug_004    moa_A            10         68.9               0       72
-#> 264: drug_004    moa_A            10         71.1               0       72
+#> 260: drug_002    moa_A            10         84.6               0       72
+#> 261: drug_003    moa_A            10         75.2               0       72
+#> 262: drug_003    moa_A            10         65.6               0       72
+#> 263: drug_004    moa_A            10         87.5               0       72
+#> 264: drug_004    moa_A            10         28.0               0       72
 
 ```

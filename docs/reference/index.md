@@ -15,6 +15,8 @@
 
 ## Generate synthetic results
 
+- [`generate_drug_params()`](https://gdrplatform.github.io/gDRtestData/reference/generate_drug_params.md)
+  : Generate the drug parameters
 - [`generate_e_inf()`](https://gdrplatform.github.io/gDRtestData/reference/generate_e_inf.md)
   : Calculate E inf metric
 - [`generate_ec50()`](https://gdrplatform.github.io/gDRtestData/reference/generate_ec50.md)
